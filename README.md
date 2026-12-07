@@ -19,7 +19,7 @@ GitHub Pages 배포 주소: https://hsc-class01.github.io/KYR_Medical-Expense-An
 4. Actions 탭에서 `Monthly data refresh`를 수동 실행해 첫 수집을 확인합니다.
 
 ## 자동 업데이트
-매월 1일 02:00 KST(전날 17:00 UTC)에 수집 워크플로가 실행됩니다. Actions에서 수동 실행도 가능합니다.
+매월 1일 02:00 KST에 수집되도록 UTC 기준 매월 말일 17:00에 예약 실행하며, 월말이 아닌 날짜의 실행은 스크립트가 자동으로 건너뜁니다. Actions에서 수동 실행도 가능합니다.
 
 ## 분석 지표
 - 지역별 응급실 이용량 및 연도/월별 추이
