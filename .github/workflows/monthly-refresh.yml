@@ -1,5 +1,12 @@
 name: Monthly data refresh
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'config/**'
+      - '.github/workflows/monthly-refresh.yml'
+      - 'requirements.txt'
   # 17:00 UTC on days 28-31; collector proceeds only when the next KST date is the 1st.
   schedule:
     - cron: '0 17 28-31 * *'
