@@ -1,7 +1,8 @@
 name: Monthly data refresh
 on:
+  # 17:00 UTC on days 28-31; collector proceeds only when the next KST date is the 1st.
   schedule:
-    - cron: '0 17 1 * *'
+    - cron: '0 17 28-31 * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,6 +19,7 @@ jobs:
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           EGEN_API_KEY: ${{ secrets.EGEN_API_KEY }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: python scripts/collect.py
       - name: Commit refreshed data
         run: |
