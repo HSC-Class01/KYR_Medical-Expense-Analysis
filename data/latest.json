@@ -1,5 +1,92 @@
 {
-  "generated_at": null,
-  "sources": [],
-  "notes": ["아직 최초 수집 전입니다. API 키와 KOSIS 통계표 설정 후 GitHub Actions를 실행하세요."]
+  "generated_at": "2026-12-07T01:26:19.240Z",
+  "sources": [
+    {
+      "source": "e-MEDIS",
+      "table": "2025년 월별 응급실 이용(시도별)",
+      "rows": [
+        {
+          "region": "전국",
+          "total": 6842122
+        },
+        {
+          "region": "서울",
+          "total": 875561
+        },
+        {
+          "region": "부산",
+          "total": 388207
+        },
+        {
+          "region": "대구",
+          "total": 313852
+        },
+        {
+          "region": "인천",
+          "total": 412790
+        },
+        {
+          "region": "광주",
+          "total": 290969
+        },
+        {
+          "region": "대전",
+          "total": 133049
+        },
+        {
+          "region": "울산",
+          "total": 154866
+        },
+        {
+          "region": "세종",
+          "total": 40622
+        },
+        {
+          "region": "경기",
+          "total": 1555848
+        },
+        {
+          "region": "강원",
+          "total": 234648
+        },
+        {
+          "region": "충북",
+          "total": 219271
+        },
+        {
+          "region": "충남",
+          "total": 336715
+        },
+        {
+          "region": "전북",
+          "total": 303016
+        },
+        {
+          "region": "전남",
+          "total": 434579
+        },
+        {
+          "region": "경북",
+          "total": 469437
+        },
+        {
+          "region": "경남",
+          "total": 509694
+        },
+        {
+          "region": "제주",
+          "total": 110171
+        },
+        {
+          "region": "미상",
+          "total": 58827
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "e-MEDIS에서 내려받은 2025년 월별 응급실 이용(시도별) 자료를 반영했습니다.",
+    "원자료 전체 데이터와 월별 상세 값은 data/emergency_visits_2025.json에 보존했습니다.",
+    "KOSIS 및 E-GEN 자동 수집은 별도 설정과 API 응답 확인이 필요합니다."
+  ]
 }
