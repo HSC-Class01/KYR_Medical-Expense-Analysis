@@ -2,6 +2,7 @@ import json, os, sys, datetime
 from pathlib import Path
 import requests
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -66,6 +67,10 @@ def collect_egen():
 
 
 def main():
+    # GitHub cron uses UTC. Run the scheduled collection only on the first day in Korea.
+    if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and datetime.datetime.now(ZoneInfo('Asia/Seoul')).day != 1:
+        print('한국시간 매월 1일이 아니므로 예약 수집을 건너뜁니다.')
+        return
     result = {'generated_at':TODAY, 'sources':[], 'notes':[
       '집계 통계와 기관 공개정보만 포함합니다. 환자 개인식별정보는 수집하지 않습니다.',
       'KOSIS 통계표 설정이 없거나 API 키가 없으면 해당 자료는 비어 있을 수 있습니다.',
